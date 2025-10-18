@@ -80,7 +80,9 @@ if [[ "$install_cli" =~ ^[Yy]$ ]]; then
   # Try pipx first (preferred)
   if command -v pipx >/dev/null 2>&1; then
     cd cli && pipx install . && cd ..
+    pipx ensurepath  # Ensure PATH is updated
     echo "✅ Kibby CLI installed via pipx"
+    echo "   Note: You may need to restart your terminal for 'kibby' command to work in new shells"
   else
     # Fall back to pip + venv
     echo "pipx not found, using pip + virtual environment..."
@@ -119,7 +121,8 @@ echo "1. Start services: docker compose up -d"
 echo "2. Wait 10-15 seconds for indexing to complete"
 echo "3. Test: curl http://localhost:8765/health"
 if [[ "$install_cli" =~ ^[Yy]$ ]]; then
-  echo "4. Search: kibby search 'your query'"
+  echo "4. Search: kibby search 'your query'  (or restart terminal if command not found)"
+  echo "   Alternative: ~/.local/bin/kibby search 'your query'"
 fi
 echo "5. View logs: docker compose logs -f"
 echo ""

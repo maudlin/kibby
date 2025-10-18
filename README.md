@@ -228,6 +228,14 @@ docker info
 docker compose down && docker compose up -d
 ```
 
+### CLI Issues
+
+**"kibby: command not found" after installation**
+1. The CLI was installed but your current shell doesn't see it
+2. **Quick fix**: Use full path: `~/.local/bin/kibby search "query"`
+3. **Permanent fix**: Restart your terminal or run `exec bash`
+4. **Check installation**: `ls ~/.local/bin/kibby`
+
 ### WSL-Specific Issues
 
 **"Docker command not found"**

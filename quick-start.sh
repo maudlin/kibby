@@ -66,6 +66,9 @@ echo "Try these commands:"
 if command -v kibby >/dev/null 2>&1; then
     echo "  kibby search \"your search term\""
     echo "  kibby search \"your search term\" --json | jq"
+elif [ -f ~/.local/bin/kibby ]; then
+    echo "  ~/.local/bin/kibby search \"your search term\"  # (or restart terminal)"
+    echo "  ~/.local/bin/kibby search \"your search term\" --json | jq"
 else
     echo "  curl -s \"http://localhost:8765/search?q=your+search&k=5\" | jq"
 fi
