@@ -1,0 +1,36 @@
+# Environment files (contains API keys and paths)
+.env
+
+# Docker volumes and data
+data/
+.dockerignore
+
+# Python virtual environments
+cli/venv/
+cli/*.egg-info/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+cli/build/
+cli/dist/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
