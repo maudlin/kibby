@@ -1,4 +1,3 @@
-### kb/app.py
 import os
 import re
 import time

@@ -48,6 +48,26 @@ Kibby makes large Markdown-based documentation sets intelligently searchable for
 **🍎 macOS**
 - Install [Docker Desktop for Mac](https://www.docker.com/products/docker-desktop/)
 
+## 📍 Where to run Kibby
+
+Kibby is a **standalone local service, not a per-project dependency**. Run one
+instance, point it at one docs corpus, and reach it from anywhere.
+
+- **Clone Kibby into its own directory**, separate from your project repos —
+  e.g. `~/tools/kibby`. Don't vendor it inside a project.
+- **One instance indexes one corpus.** Set `DOCS_PATH` in `.env` to the single
+  Markdown tree you want searchable — a repo's `docs/`, or a central knowledge base.
+- **Agents and CLIs reach it over HTTP** at `http://localhost:${KB_API_PORT}`
+  (default `8765`). Any number of project repos can share the one running
+  instance — Kibby doesn't need to live in, or know about, the repo you're
+  working in.
+- **To use the CLI from another repo**, set `KIBBY_API_URL` (defaults to
+  `http://localhost:8765`):
+  ```bash
+  export KIBBY_API_URL=http://localhost:8765
+  kibby search "your query"
+  ```
+
 ## ⚡ Quick Start
 
 ### Option A: One-Command Setup (Recommended)
