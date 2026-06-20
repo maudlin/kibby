@@ -1,4 +1,3 @@
-### kb-api/app.py
 import os
 import pathlib
 from typing import List, Optional

@@ -34,3 +34,8 @@ logs/
 # Temporary files
 tmp/
 temp/
+
+# Evaluation harness — kept OUT of this public repo because it contains
+# corpus-specific (private) queries and results. Lives in ../kibby-eval.
+eval/
+*-eval/

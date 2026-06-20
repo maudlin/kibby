@@ -1,4 +1,3 @@
-### setup.sh
 #!/usr/bin/env bash
 set -euo pipefail
 echo "=== Kibby: Local Markdown Search Setup ==="
@@ -54,16 +53,16 @@ if ! command -v openssl >/dev/null 2>&1; then
 else
   MEILI_KEY="$(openssl rand -hex 16)"
 fi
-cat > .env <<EOF
-DOCS_PATH=$DOCS_PATH
-MEILI_MASTER_KEY=$MEILI_KEY
-MEILI_ENV=development
-MEILI_NO_ANALYTICS=true
-MEILI_URL=http://meilisearch:7700
-QDRANT_URL=http://qdrant:6333
-KB_API_PORT=8765
-WATCH=true
-EOF
+# Derive .env from the committed template so the two never drift, then fill in
+# the per-user values (docs path + generated key).
+TEMPLATE=".env.example"
+if [ ! -f "$TEMPLATE" ]; then
+  echo "❌ $TEMPLATE not found — run this from the kibby checkout root"
+  exit 1
+fi
+cp "$TEMPLATE" .env
+sed -i "s|^DOCS_PATH=.*|DOCS_PATH=${DOCS_PATH}|" .env
+sed -i "s|^MEILI_MASTER_KEY=.*|MEILI_MASTER_KEY=${MEILI_KEY}|" .env
 echo "Wrote .env:"
 cat .env
 echo "Run: docker compose up -d"

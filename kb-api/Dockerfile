@@ -1,4 +1,3 @@
-### kb-api/Dockerfile
 FROM python:3.11-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
